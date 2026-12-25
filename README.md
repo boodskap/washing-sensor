@@ -34,9 +34,11 @@ There is no solar panel, because laundry corners are dark. A larger battery does
 
 ## How it fits together
 
-![The puck with its lid off, beside the optional holder](docs/images/inside.png)
+![Cutaway of the puck on the steel top of a washing machine](docs/images/cutaway.png)
 
-The battery is on the left, and the controller and radio are on the right. The magnets lie in pockets in the floor below them, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. Bought parts are simplified, and wires are left out.
+![Exploded view of the puck with every part named](docs/images/exploded.png)
+
+The magnets lie in pockets in the floor, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna, the wires and the optional holder are left out.
 
 ## Parts and cost
 
