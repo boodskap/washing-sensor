@@ -5,7 +5,7 @@ A small battery puck that sticks to the outside of a washing machine, feels it s
 ![The puck, beside the optional holder](docs/images/puck.png)
 
 > [!IMPORTANT]
-> This is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up washes. Nothing has been printed, wired or tried on a real washing machine yet. Have someone qualified check the design and the wiring before you use it.
+> This is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up washes. Nothing has been printed, wired or tried on a real washing machine yet, and nobody has made the circuit board. Have someone qualified check the design, the board and the wiring before you use them.
 
 ## What it does
 
@@ -14,7 +14,7 @@ A small battery puck that sticks to the outside of a washing machine, feels it s
 - **Never touches the mains.** It only feels the shaking from outside. There is nothing to open and nothing to connect.
 - **Comes off to charge.** Four magnets hold it. Pull it off, open the rubber plug and use any USB-C cable and charger.
 - **Runs about a year on a charge.** That is [worked out, not measured](#battery-life).
-- **Simple to build.** Two boards that plug together and two wires to solder. 73 × 42 × 25 mm.
+- **Simple to build.** Use the [circuit board](#circuit-board), or plug two bought boards together and solder two wires. 75 × 44 × 27 mm.
 - **Home receiver or LoRaWAN.** Each puck can use either, and you can switch it later without opening it. Both can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
 ```mermaid
@@ -30,7 +30,7 @@ There is no solar panel, because laundry corners are dark. A larger battery does
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -38,7 +38,7 @@ There is no solar panel, because laundry corners are dark. A larger battery does
 
 ![Exploded view of the puck with every part named](docs/images/exploded.png)
 
-The magnets lie in pockets in the floor, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna, the wires and the optional holder are left out.
+The magnets lie in pockets in the floor, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. They show the version with the [circuit board](#circuit-board). Small details on the boards are simplified, and the antenna, the wires and the optional holder are left out.
 
 ## Parts and cost
 
@@ -53,14 +53,15 @@ One puck costs about **₹2,500** in parts, plus about ₹200 for the case and a
 | JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
 | Neodymium disc magnet 10 × 2 mm ([Probots](https://probots.co.in/10mm-x-2mm-neodymium-magnet-disc.html)) | 4 | 96 |
 | **Case and assembly** | | **200 (est.)** |
-| PETG filament, about 40 g with the holder, and TPU filament, about 1 g | | 50 |
+| PETG filament, about 47 g with the holder, and TPU filament, about 1 g | | 50 |
 | M2.5 × 8 mm pan head screws | 4 | 10 |
 | Epoxy glue, thin double-sided tape, foam tape, heat-shrink | | 140 |
 
 - **It must be the Sense version.** The plain XIAO nRF52840 has no accelerometer.
 - Check that a LoRa antenna for 865 MHz and pin headers come with the boards. If not, add about ₹150 (est.).
 - The optional holder needs 4 more magnets, about ₹96.
-- No Indian shop with this exact cell in stock is confirmed yet. Any protected 3.7 V LiPo cell up to 35 × 30 × 12 mm fits.
+- With the circuit board, leave out the JST SM pair and add about ₹200 (est.): your share of a small order of boards, the small parts, a JST PH plug with wires, two 1×7 pin rows and three M2 × 5 mm screws.
+- No Indian shop with this exact cell in stock is confirmed yet. Any protected 3.7 V LiPo cell up to 35 × 30 × 11 mm fits.
 
 You also need a soldering iron, a USB-C cable and a USB charger.
 
@@ -74,9 +75,13 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `usb_plug_TPU` | 1 | TPU |
 | `holder_optional` | 1, only for machines without steel to stick to | PETG |
 
-Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls.
+Use a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30% infill. Print the tub and the lid from the same version of these files: parts from before the circuit board (73 mm long) do not fit the new ones.
+
+The tub was tested in a computer simulation, as a typical PETG print at room temperature. Gripping it with 50 N on each side and pulling it off with 80 N leaves a safety factor of 2.4. Pushing a USB plug against the board with 47 N in all leaves 3.1. A poor print could break at these loads. The glue, the screws, drops and long shaking were not tested.
 
 ## Wiring
+
+This is the hand-wired way. The [circuit board](#circuit-board) below replaces it.
 
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
@@ -89,7 +94,39 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Wio-SX1262 | plugs onto the XIAO's two pin rows |
 | LoRa antenna | the small round socket on the Wio-SX1262 |
 
-The BAT pads are under the XIAO: solder that lead before the radio board covers them. D0, D6 and D7 stay free.
+1. Solder the battery lead to the BAT pads under the XIAO, before the radio board covers them.
+2. **Cut the XIAO's D0 pin** flush with its black strip, before you join the two boards. It is the first pin on the left with the USB socket at the top. The radio board has a 10 kΩ resistor and a button on that pin. This program does not use D0, but anything you add there later would read wrong.
+3. Join the boards. With no battery and no USB, check with a meter that there is **not** about 10 kΩ between D0 on the XIAO and 3V3.
+
+D0, D6 and D7 stay free.
+
+## Circuit board
+
+![The circuit board, both sides](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also protects the XIAO against a battery plugged in the wrong way round.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| In [`hardware/pcb`](hardware/pcb) | What it is for |
+|---|---|
+| [`fabrication/washing_sensor_gerbers.zip`](hardware/pcb/fabrication/washing_sensor_gerbers.zip) | Upload this to a board maker: 2 layers, 1.6 mm, lead-free finish |
+| [`washing_sensor_parts_list.csv`](hardware/pcb/fabrication/washing_sensor_parts_list.csv), [`washing_sensor_placement.csv`](hardware/pcb/fabrication/washing_sensor_placement.csv) | If the maker also fits the small parts. Shop part numbers are left empty: choose them, and check each part's direction in the maker's preview |
+| [`washing_sensor_schematic.pdf`](hardware/pcb/fabrication/washing_sensor_schematic.pdf), [`washing_sensor_assembly_drawing.pdf`](hardware/pcb/fabrication/washing_sensor_assembly_drawing.pdf) | For whoever builds or reviews it |
+| `washing_sensor.kicad_pro` | The KiCad 9 project, for changes |
+
+The board is 29.8 × 36.8 mm. The battery socket (JST PH, 2 pins) and the two radio boards are soldered by hand.
+
+1. Solder the small parts, and then the battery socket.
+2. Solder a short, stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two 1×7 pin rows for the LoRa board. It goes on **face down**, with the end that has the button at the end marked BUTTON. The wrong way round puts the supply on the wrong pins. Do not solder it to the rows: it has to come off again to reach the third screw. Cut all pins under the board to 2 mm or less.
+4. Before the battery goes anywhere near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Fit the antenna. Give the board its first power from USB only, without the battery, and load the program. Then unplug USB, check the battery's polarity with a meter against the + and − on the board, and plug it in. Ready-made leads come in both polarities.
+
+The height of the LoRa board's sockets, the thickness of the two bought boards and the length of their pins are not confirmed by a maker's drawing. Measure yours before you order. The LoRa board has about 0.9 mm of room to the lid's closest part.
 
 ## Loading the firmware
 
@@ -111,11 +148,13 @@ Test everything on the table first: load the program, and see that the puck appe
 
 1. Try each magnet on the machine's steel, and mark the side that faces it. For the puck alone the direction does not matter. With the holder, each pair must attract: check before you glue.
 2. Glue the four magnets into the pockets in the tub's floor with epoxy, flush or lower. Let it cure fully. Keep magnets apart from each other while you work, because they snap together.
-3. Stick the battery flat between the two fences, over the magnets, with foam tape. Never press, bend or pierce it.
-4. Fix the radio stack beside it with **thin** double-sided tape, USB-C socket in the opening. Thick foam would soak up the shaking. Try a cable before you fix it.
+3. Stick the battery flat between the end wall and the fence, over the magnets, with thin double-sided tape. Never press, bend or pierce it. Keep sharp wire ends away from it.
+4. Fix the electronics beside it, USB-C socket in the opening, and try a cable:
+   - **Circuit board:** unplug the LoRa board, press the board onto the three posts with M2 × 5 mm screws, no longer ones, and plug the LoRa board back on. The screws matter, because the shaking reaches the accelerometer through the posts.
+   - **Hand-wired:** fix the stack to the floor on the USB side of the tub with **thin** double-sided tape on a flat plastic spacer, so that the socket sits in the middle of the opening. Thick foam would soak up the shaking.
 5. Stick the antenna flat under the lid, as far from the steel as it can be.
 6. Glue the rubber plug's peg into its small seat beside the opening.
-7. Plug in the battery and close the lid with the four side screws.
+7. Plug in the battery. Put the lid's tongue into the slot in the end wall beside the USB opening, lower the lid, and close it with the four side screws. No wire may lie under the edge or across the battery's corners.
 
 ## Using it
 
@@ -225,7 +264,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 
 - **Record real machines first:** front loaders, top loaders and semi-automatic ones, with gentle, quick and heavy programs. Set the limits from those recordings.
 - **Measure** the battery current, the radio range on a steel machine, and how well the magnets hold during the hardest spin and on thin painted steel.
-- **One circuit board** with the radio, the accelerometer and the charger would cut the cost and size. The accelerometer could then wake the processor by itself.
+- **One board with its own certified radio module,** the accelerometer and the charger, in place of the two bought boards on our [circuit board](#circuit-board). That would cut the cost and size, and the accelerometer could then wake the processor by itself.
 - **A molded, sealed case** with the magnets enclosed, tested against splashes, warmth, drops and long shaking.
 - **Its own secret key for each unit,** in place of the one in `config.h`.
 - **Approvals to look at in India:** WPC equipment type approval for the radio, and BIS certification for the lithium cell (IS 16046). Transport tests for lithium cells (UN 38.3) apply too. Other countries have their own, such as CE and FCC. Check the current rules with a test laboratory.
@@ -236,7 +275,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 |---|---|
 | [`firmware/washing_sensor`](firmware/washing_sensor) | The program. `washing_sensor.ino` and `wash_logic.h` are about washing, `vibration.h` and `shake_math.h` measure shaking. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

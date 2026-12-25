@@ -1,0 +1,57 @@
+{
+ "title": "USB plug pushed",
+ "format": "5.159",
+ "target": 3,
+ "body": "tub",
+ "inputs": [
+  "tub.post_h"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=ddskc712166136261;axis=z;parts=0bapn,3,3 4w1e5,1,1 5rywu,8,4 68mby,1,0 i603r,1,1 oxcqk,4,4 qusya,1,1 stak5,1,1 w3ryk,1,1 zco49,1,1;0bapn:contact=-37.5,37.5,4.9,4.9,27.6,8.7,8.7,31.4 -22,22,-17.5,-7.9,13.7,-13.7,-4.1,17.5 0,24.5,2.8,2.8,2.8,9.3,9.3,9.3;4w1e5:contact=-37.5,37.5,-37.5,37.5 -22,22,-22,22 0,24.5,18.5,24.5;5rywu:contact=-37.5,37.5,-23,-23,18.5,18.5,-13,-13,28.5,28.5 -22,22,-18,-18,8,8,-8,-8,18,18 0,24.5,0.8,0.8,0.8,0.8,2.8,2.8,2.8,2.8;i603r:contact=-37.5,37.5,11.4,33 -22,22,-18.2,-0.4 0,24.5,7.8,20;oxcqk:contact=-37.5,37.5,-28.8,-28.8,5.2,5.2,-24.2,-24.2,9.8,9.8 -22,22,-22,-22,14.5,14.5,-14.5,-14.5,22,22 0,24.5,19.2,19.2,19.2,19.2,23.8,23.8,23.8,23.8;qusya:contact=-37.5,37.5,4.2,34 -22,22,-18.4,18.4 0,24.5,6.2,13.8;stak5:contact=-37.5,37.5,-33.7,1.3 -22,22,-15,15 0,24.5,3.4,13.4;w3ryk:contact=-37.5,37.5,11.7,34 -22,22,0.4,18.2 0,24.5,7.8,14.7;zco49:contact=-37.5,37.5,35.5,37.5 -22,22,-5.7,16.8 0,24.5,7.3,22.6;5rywu:material=NdFeB;tub.post_h @ tub.post_h:mm1:3 @ tub.post_h=3;qusya:layout=1100,0,19.1,0,10,75,44,24.5;0bapn:layout=74.1,16.8,14.4,-2,6.1,75,44,24.5;#=1kmyt8l",
+  "touches": "0=0;1=1;1:qusya=1;1:0bapn=1;2=1;2:qusya=1;2:0bapn=1;3=1;3:qusya=1;3:0bapn=1",
+  "strength": "formed=",
+  "answer": "source=ddskc712166136261;axis=z;solid=296975787;strength=3731202599;up=[0,0,1];asked=3785834279;seconds=10"
+ },
+ "partBox": [
+  [-37.5,-22,0],
+  [37.5,22,24.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Machine",
+   "faces": [
+    "skin flat [0,0,-1] from [-36.7,-21.2,0] to [36.7,21.2,0] 0t7z-lpm3-100-@aou2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Post 1",
+   "faces": [
+    "posts flat [0,0,1] from [4.3,13.1,6.2] to [9.3,18.1,6.2] 0t7z-b6gb-69-r4xj-rvco-@zstv"
+   ],
+   "force": ["-14 N","7 N",0],
+   "supports": false
+  },
+  {
+   "name": "Post 2",
+   "faces": [
+    "posts flat [0,0,1] from [4.3,-18.1,6.2] to [9.3,-13.1,6.2] 0t7z-kx01-69-rvco-u0rg-@zstv"
+   ],
+   "force": ["-14 N","7 N",0],
+   "supports": false
+  },
+  {
+   "name": "Post 3",
+   "faces": [
+    "posts flat [0,0,1] from [27,-8.5,6.2] to [32,-3.5,6.2] 0t7z-xghk-69-r4xj-u0rg-@zstv"
+   ],
+   "force": ["-14 N","7 N",0],
+   "supports": false
+  }
+ ]
+}

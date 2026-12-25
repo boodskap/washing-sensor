@@ -5,7 +5,10 @@ assembly "Washing machine sensor" {
   use usb_plug = part("usb_plug.part")
   use magnets = part("magnet.part", copies: 4)
   use battery = part("battery.part")
+  use board = part("board.part")
+  use controller = part("controller.part")
   use radio = part("radio.part")
+  use board_screws = part("board_screw.part", copies: 3)
   use side_screws = part("side_screw.part", copies: 2)
   use back_side_screws = part("side_screw.part", copies: 2)
   use holder = part("holder.part")
@@ -15,12 +18,17 @@ assembly "Washing machine sensor" {
   joint plug_in = fixed(tub.home, usb_plug.home, same_way: true)
   joint magnets_in = fixed(tub.magnets, magnets.foot)
   joint battery_in = fixed(tub.battery_at, battery.foot)
-  joint radio_in = fixed(tub.radio_at, radio.foot)
+  joint board_in = fixed(tub.board_at, board.foot, same_way: true)
+  joint controller_in = fixed(board.controller_at, controller.foot, same_way: true)
+  joint radio_in = fixed(board.radio_at, radio.foot, same_way: true)
+  joint board_screws_in = fixed(board.screw_places, board_screws.seat, same_way: true)
   joint screws_in = fixed(tub.screw_places, side_screws.seat, same_way: true)
   joint back_screws_in = fixed(tub.screw_places_back, back_side_screws.seat, same_way: true)
 
   fit lid_threads = threaded(side_screws, lid, pitch: 0.45 mm)
   fit back_lid_threads = threaded(back_side_screws, lid, pitch: 0.45 mm)
+
+  fit board_threads = threaded(board_screws, tub, pitch: 0.4 mm)
 
   // The optional holder stands in front of the puck
   frame beside = place(origin: [0, -60 mm, 0], z: [0, 0, 1])

@@ -1,14 +1,16 @@
 partdown 3
-part "Controller and LoRa radio" {
+part "Wio-SX1262 LoRa radio" {
   bought
-  designation "Seeed XIAO nRF52840 and Wio-SX1262 kit, with antenna"
-  mass 9 g
+  designation "Seeed Wio-SX1262 for XIAO, face down on two 1x7 pin rows, with antenna"
+  mass 5 g
   color "#3b5b7a"
-  // rough: outline only, from the seller's stated size
-  param x = 21 mm in 3..100 mm "Length"
-  param y = 22 mm in 3..100 mm "Width"
-  param z = 17.8 mm in 1..60 mm "Height"
-  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
-  body = extrude(plan, z)
-  frame foot = place(body.bottom, at: [0, 0])
+  // rough: outline from the maker's board file
+  sketch rows_plan on xy { a = rect(17.8 mm, 2.5 mm, center: [0, 7.65 mm])
+    b = rect(17.8 mm, 2.5 mm, center: [0, -7.65 mm]) }
+  rows = extrude(rows_plan, 11 mm)
+  sketch plan on xy(11 mm) { outline = rect(21.6 mm, 17.8 mm, corner: 1.5 mm) }
+  body = extrude(plan, 1.2 mm)
+  sketch can_plan on xy(8.2 mm) { can = rect(11.6 mm, 11 mm, center: [-4.6 mm, 0]) }
+  can = extrude(can_plan, 2.8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

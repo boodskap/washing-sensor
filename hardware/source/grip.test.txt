@@ -1,0 +1,66 @@
+{
+ "title": "Pulled off by hand",
+ "format": "5.159",
+ "target": 2,
+ "body": "tub",
+ "inputs": [
+  "tub.rim",
+  "tub.width",
+  "tub.wall",
+  "lid.low"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=ddskc712166136261;axis=z;parts=0bapn,3,3 4w1e5,1,1 5rywu,8,4 68mby,1,0 i603r,1,1 oxcqk,4,4 qusya,1,1 stak5,1,1 w3ryk,1,1 zco49,1,1;0bapn:contact=-37.5,37.5,4.9,4.9,27.6,8.7,8.7,31.4 -22,22,-17.5,-7.9,13.7,-13.7,-4.1,17.5 0,24.5,2.8,2.8,2.8,9.3,9.3,9.3;4w1e5:contact=-37.5,37.5,-37.5,37.5 -22,22,-22,22 0,24.5,18.5,24.5;5rywu:contact=-37.5,37.5,-23,-23,18.5,18.5,-13,-13,28.5,28.5 -22,22,-18,-18,8,8,-8,-8,18,18 0,24.5,0.8,0.8,0.8,0.8,2.8,2.8,2.8,2.8;i603r:contact=-37.5,37.5,11.4,33 -22,22,-18.2,-0.4 0,24.5,7.8,20;oxcqk:contact=-37.5,37.5,-28.8,-28.8,5.2,5.2,-24.2,-24.2,9.8,9.8 -22,22,-22,-22,14.5,14.5,-14.5,-14.5,22,22 0,24.5,19.2,19.2,19.2,19.2,23.8,23.8,23.8,23.8;qusya:contact=-37.5,37.5,4.2,34 -22,22,-18.4,18.4 0,24.5,6.2,13.8;stak5:contact=-37.5,37.5,-33.7,1.3 -22,22,-15,15 0,24.5,3.4,13.4;w3ryk:contact=-37.5,37.5,11.7,34 -22,22,0.4,18.2 0,24.5,7.8,14.7;zco49:contact=-37.5,37.5,35.5,37.5 -22,22,-5.7,16.8 0,24.5,7.3,22.6;5rywu:material=NdFeB;4w1e5:material=PETG;tub.rim @ tub.rim:mm1:24.5 @ tub.rim=24.5;tub.width @ tub.width:mm1:44 @ tub.width=44;tub.wall @ tub.wall:mm1:2.7 @ tub.wall=2.7;lid.low @ lid.low:mm1:24.5 @ lid.low=24.5;4w1e5:layout=3300,0,0,0,22.5,75,44,24.5;#=1ffptxl",
+  "touches": "0=0;1=1;1:4w1e5=1;2=0;3=0",
+  "strength": "formed=",
+  "answer": "source=ddskc712166136261;axis=z;solid=296975787;strength=3731202599;up=[0,0,1];asked=4090679978;seconds=10",
+  "edges": "15t3b1a=z 22.5~24.5 3.2~24.5 near max0:22.9 max:24.5|back_screws hole [0,-1,0] from [25.1,19.3,20.1] to [27.9,22,22.9] 0t7z-s0yb-302-ild8-@u3l2;b8hie5=x 0~0 -32.5~32.5 median min0:6.1 max1:-25.1,y -22~-22 -22~-22 near min:-22 min:-22,z 17~17 0.8~24.5 median min0:20.1 min:0.8|front_screws hole [0,-1,0] from [6.1,-22,20.1] to [8.9,-19.3,22.9] 0t7z-s0yb-302-e02x-@wwob|front_screws hole [0,-1,0] from [-27.9,-22,20.1] to [-25.1,-19.3,22.9] 0t7z-m3x4-302-ild8-@el50;168k4ca=x 0~0 -32.5~32.5 middle min0:25.1 max1:-25.1,y 22~22 22~22 near min:22 min:22,z 17~17 0.8~24.5 middle max:24.5 min:0.8|back_screws hole [0,-1,0] from [25.1,19.3,20.1] to [27.9,22,22.9] 0t7z-s0yb-302-ild8-@u3l2|back_screws hole [0,-1,0] from [6.1,19.3,20.1] to [8.9,22,22.9] 0t7z-m3x4-302-wnb6-@8xlp"
+ },
+ "partBox": [
+  [-37.5,-22,0],
+  [37.5,22,24.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Machine",
+   "faces": [
+    "skin flat [0,0,-1] from [-36.7,-21.2,0] to [36.7,21.2,0] 0t7z-lpm3-100-@aou2"
+   ]
+  },
+  {
+   "name": "Lid edge",
+   "faces": [
+    "room_cut flat [0,-1,0] from [-32.8,19.3,3.2] to [32.8,19.3,24.5] 0t7z-lpm3-99-@atv5",
+    "room_cut flat [0,1,0] from [-32.8,-19.3,3.2] to [32.8,-19.3,24.5] 0t7z-lpm3-99-@yqpj"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["22.5 mm","24.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Thumb",
+   "faces": [
+    "skin flat [0,-1,0] from [-32.5,-22,0.8] to [32.5,-22,24.5] 0t7z-lpm3-99-@jdpb"
+   ],
+   "spot": [0,"-22 mm","17 mm"],
+   "force": [0,"50 N","40 N"],
+   "supports": false
+  },
+  {
+   "name": "Finger",
+   "faces": [
+    "skin flat [0,1,0] from [-32.5,22,0.8] to [32.5,22,24.5] 0t7z-lpm3-99-@vcvd"
+   ],
+   "spot": ["17 mm","22 mm","17 mm"],
+   "force": [0,"-50 N","40 N"],
+   "supports": false
+  }
+ ]
+}

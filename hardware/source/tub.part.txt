@@ -5,11 +5,11 @@ part "Tub" {
   made by print(walls: 4, infill: 30)
   or made by print(walls: 4, infill: 30), material "ASA"
 
-  param length = 73 mm in 73..100 mm "Body length"
-  param width = 42 mm in 42..70 mm "Body width"
-  param room = 19.8 mm in 19.8..40 mm "Height inside"
+  param length = 75 mm in 75..100 mm "Body length"
+  param width = 44 mm in 44..70 mm "Body width"
+  param room = 21.3 mm in 21.3..40 mm "Height inside"
   param skin_t = 0.8 mm in 0.6..1.2 mm "Plastic between magnet and machine"
-  let wall = 2 mm
+  let wall = 2.7 mm
   let pocket_d = 10.4 mm
   let floor_t = skin_t + 2.4 mm
   let rim = floor_t + room
@@ -23,36 +23,46 @@ part "Tub" {
   // Softened edge, which also helps the first layer
   foot_edge = chamfer(edges(skin.bottom, skin.sides), 0.8 mm)
   // Room for the electronics
-  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 3 mm) }
+  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 2 mm) }
   room_cut = cut(room_plan, depth: room)
 
-  // Low fences that keep the battery in its place
+  // Low fence between the battery and the circuit board
   sketch fence_plan on xy(floor_t) {
-    a = rect(1.2 mm, 26 mm, center: [-26 mm, 0])
-    b = rect(1.2 mm, 22 mm, center: [11 mm, 0])
+    fence = rect(1.2 mm, 22 mm, center: [2.6 mm, 0])
   }
   fences = extrude(fence_plan, 6 mm)
+
+  // Three posts for the circuit board, M2 x 5 screws. They also pass the shaking on to the accelerometer
+  let post_h = 3 mm
+  sketch post_plan on xy(floor_t) { posts = repeat(circle(d: 5 mm), at: [[6.8 mm, 15.6 mm], [6.8 mm, -15.6 mm], [29.5 mm, -6 mm]]) }
+  posts = extrude(post_plan, post_h)
+  post_holes = hole(posts.end, at: [[6.8 mm, 15.6 mm], [6.8 mm, -15.6 mm], [29.5 mm, -6 mm]], d: 1.7 mm, depth: 3.7 mm)
 
   // Pockets for the four magnets, filled from inside: the plastic below keeps them in for good
   sketch pocket_plan on xy(floor_t) { pockets = repeat(circle(d: pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]]) }
   pockets = cut(pocket_plan, depth: floor_t - skin_t)
 
   // Screws into the lid
-  front_screws = hole(skin.front, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
-  back_screws = hole(skin.back, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+  front_screws = hole(skin.front, at: [[-26.5 mm, screw_z], [7.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+  back_screws = hole(skin.back, at: [[26.5 mm, screw_z], [-7.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+
+  // Slot for the lid's tongue, which holds the end without screws. It does not go through the wall
+  sketch slot_plan on xy(rim - 1.8 mm) { slot_area = rect(1.6 mm, 10 mm, center: [in_x + 0.7 mm, -10.5 mm]) }
+  tongue_slot = cut(slot_plan, depth: 1.6 mm)
 
   // Opening for a USB-C plug, closed by the rubber plug
   param usb_z = 13.1 mm in 10..18 mm "USB opening, height above the machine"
-  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [0, usb_z], corner: 2 mm) }
+  let usb_y = 9.3 mm
+  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [usb_y, usb_z], corner: 2 mm) }
   usb_opening = cut(usb_plan, depth: wall + 0.5 mm)
   // Blind seat for the peg that keeps the USB plug from getting lost
-  leash_seat = hole(skin.right, at: [12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
+  leash_seat = hole(skin.right, at: [usb_y - 12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]])
   frame screw_places = axis(front_screws, at: skin.front)
   frame screw_places_back = axis(back_screws, at: skin.back)
-  frame battery_at = place(origin: [-7.5 mm, 0, floor_t + 0.2 mm], z: [0, 0, 1])
-  frame radio_at = place(origin: [23.5 mm, 0, floor_t + 1 mm], z: [0, 0, 1])
+  frame battery_at = place(origin: [-16.2 mm, 0, floor_t + 0.2 mm], z: [0, 0, 1])
+  frame board_at = place(origin: [0, 0, floor_t + post_h], z: [0, 0, 1])
   frame print_bed = place(skin.bottom, at: [0, 0])
 }

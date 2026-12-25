@@ -1,39 +1,176 @@
 {
   "model": "model.json",
   "out": ".",
-  "hide": ["holder", "holder_magnets"],
-  "looks": {"lid": "blue", "usb_plug": "blue", "battery": "lipo", "radio": "xiao_radio", "magnets": "steel", "*side_screws*": "steel"},
+  "hide": [
+    "holder",
+    "holder_magnets"
+  ],
+  "looks": {
+    "lid": "blue",
+    "usb_plug": "blue",
+    "battery": "lipo",
+    "board": "pcb",
+    "controller": "chip",
+    "radio": "dark",
+    "magnets": "steel",
+    "*side_screws*": "steel",
+    "board_screws": "steel"
+  },
   "cutaway": {
-    "hide": ["*side_screws*"],
-    "cut": ["tub", "lid", "usb_plug", "machine"],
-    "plane": {"axis": "y", "at": -13, "remove": "-"},
-    "view": [0.12, -1, 0.35],
+    "hide": [
+      "*side_screws*"
+    ],
+    "cut": [
+      "tub",
+      "lid",
+      "usb_plug",
+      "machine"
+    ],
+    "plane": {
+      "axis": "y",
+      "at": 13,
+      "remove": "+"
+    },
+    "view": [
+      -0.12,
+      1,
+      0.35
+    ],
     "scene": [
-      {"name": "machine", "box": [170, 110, 3], "at": [0, 0, -1.5], "look": "metal"}
+      {
+        "name": "machine",
+        "box": [
+          170,
+          110,
+          3
+        ],
+        "at": [
+          0,
+          0,
+          -1.5
+        ],
+        "look": "metal"
+      }
     ],
     "labels": {
-      "lid": ["Lid", "the antenna sticks under it"],
-      "battery": ["LiPo battery", "charges by USB-C"],
-      "radio": ["XIAO + LoRa radio", "feels it shake"],
-      "tub": ["Printed case", "magnets lie in its floor"],
-      "magnets": ["Magnets", "pull off to charge"],
-      "usb_plug": ["Rubber plug", "covers the USB-C socket"],
-      "machine": ["Washing machine", "steel top or side"]
+      "lid": [
+        "Lid",
+        "the antenna sticks under it"
+      ],
+      "battery": [
+        "LiPo battery",
+        "charges by USB-C"
+      ],
+      "tub": [
+        "Printed case",
+        "magnets lie in its floor"
+      ],
+      "magnets": [
+        "Magnets",
+        "pull off to charge"
+      ],
+      "usb_plug": [
+        "Rubber plug",
+        "covers the USB-C socket"
+      ],
+      "machine": [
+        "Washing machine",
+        "steel top or side"
+      ],
+      "controller": [
+        "XIAO nRF52840 Sense",
+        "feels it shake"
+      ],
+      "radio": [
+        "LoRa radio",
+        "865 MHz"
+      ],
+      "board": [
+        "Circuit board",
+        "screwed to three posts"
+      ]
     }
   },
   "exploded": {
     "hide": [],
-    "rows": ["lid", ["*side_screws*"], ["battery", "radio"], ["magnets"], ["tub", "usb_plug"]],
-    "shift": {"usb_plug": [16, 0, 0]},
-    "view": [0.45, -1, 0.55],
+    "rows": [
+      "lid",
+      [
+        "*side_screws*"
+      ],
+      [
+        "controller",
+        "radio"
+      ],
+      [
+        "board_screws"
+      ],
+      [
+        "battery",
+        "board"
+      ],
+      [
+        "magnets"
+      ],
+      [
+        "tub",
+        "usb_plug"
+      ]
+    ],
+    "shift": {
+      "usb_plug": [
+        16,
+        0,
+        0
+      ]
+    },
+    "view": [
+      0.45,
+      -1,
+      0.55
+    ],
     "labels": {
-      "lid": ["Lid", "printed"],
-      "side_screws": ["Four lid screws", "M2.5 × 8 mm"],
-      "battery": ["LiPo battery", "1000 mAh, protected"],
-      "radio": ["XIAO Sense + LoRa", "Wio-SX1262, 865 MHz"],
-      "magnets": ["Four magnets", "10 × 2 mm, glued in"],
-      "tub": ["Tub", "printed", "l"],
-      "usb_plug": ["Rubber plug", "printed in TPU"]
+      "lid": [
+        "Lid",
+        "printed"
+      ],
+      "side_screws": [
+        "Four lid screws",
+        "M2.5 × 8 mm"
+      ],
+      "battery": [
+        "LiPo battery",
+        "1000 mAh, protected"
+      ],
+      "radio": [
+        "LoRa radio",
+        "Wio-SX1262, 865 MHz"
+      ],
+      "magnets": [
+        "Four magnets",
+        "10 × 2 mm, glued in"
+      ],
+      "tub": [
+        "Tub",
+        "printed",
+        "l"
+      ],
+      "usb_plug": [
+        "Rubber plug",
+        "printed in TPU"
+      ],
+      "controller": [
+        "XIAO nRF52840 Sense",
+        "with accelerometer"
+      ],
+      "board": [
+        "Circuit board",
+        "made from this design"
+      ],
+      "board_screws": [
+        "Three board screws",
+        "M2 × 5 mm"
+      ]
     }
   }
 }

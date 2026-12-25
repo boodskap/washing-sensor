@@ -1,0 +1,19 @@
+partdown 3
+part "XIAO nRF52840 Sense" {
+  bought
+  designation "Seeed XIAO nRF52840 Sense, on its two pin rows"
+  mass 4 g
+  color "#23303d"
+  // rough: outline from the maker's board file
+  sketch rows_plan on xy { a = rect(17.6 mm, 2.5 mm, center: [0, 7.65 mm])
+    b = rect(17.6 mm, 2.5 mm, center: [0, -7.65 mm]) }
+  rows = extrude(rows_plan, 2.5 mm)
+  sketch plan on xy(2.5 mm) { outline = rect(21 mm, 17.8 mm, corner: 1.5 mm) }
+  body = extrude(plan, 1.2 mm)
+  sketch top_plan on body.end { can = rect(10.4 mm, 12.2 mm, center: [-1.4 mm, 0])
+    usb = rect(7.3 mm, 9 mm, center: [8.15 mm, 0]) }
+  can = extrude(top_plan, 1.6 mm)
+  sketch usb_plan on xy(5.3 mm) { usb = rect(7.3 mm, 9 mm, center: [8.15 mm, 0]) }
+  usb = extrude(usb_plan, 1.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Circuit board" {
+  bought
+  designation "Washing sensor circuit board, 1.6 mm, made from hardware/pcb"
+  material "FR-4" (density: 1900 kg/m3)
+  color "#2c6e49"
+  // Outline and holes as in hardware/pcb/board.py; the small parts are left out except for the battery socket
+  sketch plan on xy {
+    outline = rect(29.8 mm, 36.8 mm, center: [19.1 mm, 0], corner: 1.2 mm)
+  }
+  board = extrude(plan, 1.6 mm)
+  screw_holes = hole(board.end, at: [[6.8 mm, 15.6 mm], [6.8 mm, -15.6 mm], [29.5 mm, -6 mm]], d: 2.2 mm, depth: 1.6 mm)
+  sketch socket_plan on board.end { socket = rect(4.5 mm, 5.9 mm, center: [7.4 mm, 4 mm]) }
+  socket = extrude(socket_plan, 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame controller_at = place(origin: [22.2 mm, 9.3 mm, 1.6 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [22.2 mm, -9.3 mm, 1.6 mm], z: [0, 0, 1])
+  frame screw_places = axis(screw_holes, at: board.end)
+}
