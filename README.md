@@ -4,6 +4,10 @@ A small battery puck that sticks to the outside of a washing machine, feels it s
 
 ![The puck, beside the optional holder](docs/images/puck.png)
 
+![The circuit board, both sides](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up washes. Nothing has been printed, wired or tried on a real washing machine yet, and nobody has made the circuit board. Have someone qualified check the design, the board and the wiring before you use them.
 
@@ -102,9 +106,7 @@ D0, D6 and D7 stay free.
 
 ## Circuit board
 
-![The circuit board, both sides](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#washing-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also protects the XIAO against a battery plugged in the wrong way round.
 
