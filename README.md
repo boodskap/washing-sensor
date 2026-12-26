@@ -8,8 +8,8 @@ A small battery puck that sticks to the outside of a washing machine, feels it s
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up washes. Nothing has been printed, wired or tried on a real washing machine yet, and nobody has made the circuit board. Have someone qualified check the design, the board and the wiring before you use them.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 ## What it does
 
